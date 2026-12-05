@@ -1,8 +1,8 @@
 import type { Root as HTMLRoot } from "hast";
-import { toString } from "hast-util-to-string";
 import type { QuartzTransformerPlugin } from "@quartz-community/types";
 import { escapeHTML } from "@quartz-community/utils";
 import type { VFile } from "vfile";
+import { pageText } from "./text";
 
 export interface DescriptionOptions {
   descriptionLength: number;
@@ -54,7 +54,7 @@ export const Description: QuartzTransformerPlugin<Partial<DescriptionOptions>> =
             let frontMatterDescription = frontmatterDescriptionText(
               (file.data.frontmatter as Record<string, unknown> | undefined)?.description,
             );
-            let text = escapeHTML(toString(tree));
+            let text = escapeHTML(pageText(tree));
 
             if (opts.replaceExternalLinks) {
               frontMatterDescription = frontMatterDescription?.replace(
